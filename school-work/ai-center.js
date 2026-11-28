@@ -4,7 +4,7 @@ const $=id=>document.getElementById(id), origin=location.origin, embedded=window
 let job=null,jobNumber=0,cancelled=false,generated=false;
 if(embedded)document.body.classList.add('embedded');
 function status(t){$('state').textContent=t}
-function sync(){let s=ai.state();$('load').disabled=s.active||s.loading;$('model').disabled=s.active||s.loading;$('generate').disabled=s.active||s.loading||!s.loaded;$('cancel').disabled=!s.active;$('cache').disabled=s.active||s.loading;$('delete').disabled=s.active||s.loading;$('apply').hidden=!embedded||!job||!generated;$('apply').disabled=s.active||s.loading}
+function sync(){let s=ai.state();$('load').disabled=s.active||s.loading;$('model').disabled=s.active||s.loading;$('generate').disabled=s.active||s.loading||!s.loaded;$('prompt').disabled=s.active;$('cancel').disabled=!s.active;$('cache').disabled=s.active||s.loading;$('delete').disabled=s.active||s.loading;$('apply').hidden=!embedded||!job||!generated;$('apply').disabled=s.active||s.loading}
 function send(type,extra={}){if(embedded)parent.postMessage({channel:'school-local-ai-v1',type,...extra},origin)}
 function newJob(){jobNumber++;cancelled=true;generated=false;$('output').value='';$('runstatus').textContent='';ai.interrupt();sync()}
 window.addEventListener('message',e=>{if(e.origin!==origin||e.source!==parent||!embedded||e.data?.channel!=='school-local-ai-v1')return;let m=e.data;if(m.type==='job'&&typeof m.prompt==='string'&&typeof m.id==='string'){newJob();job=m.id;$('task').textContent=String(m.title||'AI 문서 초안').slice(0,100);$('prompt').value=m.prompt.slice(0,6500);sync()}if(m.type==='close'){newJob();job=null;$('prompt').value='';$('output').value='';sync()}});
@@ -18,4 +18,4 @@ $('copy').onclick=async()=>{try{await navigator.clipboard.writeText($('output').
 $('apply').onclick=()=>{if(!job||!generated||!$('output').value.trim())return;if(confirm('AI 초안을 검토했으며 현재 도구에 제안으로 반영할까요?'))send('apply',{id:job,text:$('output').value.slice(0,15000)})};
 $('cache').onclick=async()=>{try{status(await ai.cacheStatus($('model').value)?'선택 모델 캐시가 있습니다.':'선택 모델 캐시가 없습니다.')}catch(e){status('캐시 확인 실패: '+e.message)}};
 $('delete').onclick=async()=>{if(!confirm('선택 모델 캐시를 삭제할까요? 다음에 다시 다운로드해야 할 수 있습니다.'))return;try{await ai.deleteCache($('model').value);status('캐시 삭제 요청 완료');$('progress').value=0}catch(e){status('삭제 실패: '+e.message)}finally{sync()}};
-sync();send('ready');ai.supported().then(ok=>{if(!ok)status('이 브라우저에서 WebGPU를 확인하지 못했습니다. 기존 기능을 이용하거나 브라우저 설정을 확인하세요.')});
+$('prompt').oninput=()=>{generated=false;sync()};sync();send('ready');ai.supported().then(ok=>{if(!ok)status('이 브라우저에서 WebGPU를 확인하지 못했습니다. 기존 기능을 이용하거나 브라우저 설정을 확인하세요.')});
