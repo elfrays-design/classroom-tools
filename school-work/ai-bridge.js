@@ -20,7 +20,7 @@ window.SchoolAI={open({title,prompt,apply,format='text',displayPrompt,displayLab
  if(!confirm('공통 AI를 독립 실행창으로 엽니다. 개인정보·비공개 자료는 입력하지 마세요. 다른 AI 창에서 모델을 실행 중이면 먼저 메모리를 해제하세요.'))return;
  if(popup&&!popup.closed){send({type:'close'});popup.close()}
  ready=false;pending=null;
- popup=window.open('./ai.html?v=20261129f&linked=1','_blank','popup,width=940,height=850');
+ popup=window.open('./ai.html?v=20261129g&linked=1','_blank','popup,width=940,height=850');
  if(!popup){alert('AI 실행창이 차단되었습니다. 사이트의 팝업 허용 여부를 확인하세요. 기존 기능은 계속 사용할 수 있습니다.');return}
  pending={id:String(++sequence),title:String(title||'AI 문서 초안').slice(0,100),prompt,apply,format:format==='json'?'json':'text',displayPrompt,displayLabel:typeof displayLabel==='string'?displayLabel.slice(0,60):undefined,reviewKind:reviewKind==='event-extract'?'event-extract':undefined,sent:false};
  popup.focus();
