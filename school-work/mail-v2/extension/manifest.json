@@ -1,0 +1,8 @@
+{
+  "manifest_version": 3,
+  "name": "AI 공문비서 2.0 · 선택 텍스트 가져오기",
+  "version": "2.0.0",
+  "description": "현재 탭의 선택 텍스트를 사용자 동작으로만 읽어 로컬 공문비서에 붙여넣을 수 있도록 표시합니다.",
+  "permissions": ["activeTab", "scripting"],
+  "action": { "default_popup": "popup.html" }
+}

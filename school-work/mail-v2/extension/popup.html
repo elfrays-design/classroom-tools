@@ -1,0 +1,17 @@
+<!doctype html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<title>공문 본문 가져오기</title>
+<link rel="stylesheet" href="popup.css">
+<script src="popup.js" defer></script>
+</head>
+<body>
+<h1>선택한 공문 본문</h1>
+<p>현재 탭에서 텍스트를 선택한 뒤 가져오세요. 복사한 내용은 기관 로컬 실행판의 본문에 붙여넣을 수 있습니다.</p>
+<button id="read">선택한 텍스트 읽기</button>
+<textarea id="selected" aria-label="선택한 텍스트" readonly rows="8"></textarea>
+<button id="copy" disabled>복사</button>
+<p id="status" role="status"></p>
+</body>
+</html>
